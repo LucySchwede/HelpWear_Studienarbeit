@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krisengebiete | HelpWear</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Header -->
+  <header class="container py-3">
+    <div class="d-flex justify-content-between align-items-center">
+
+      <button class="btn btn-outline-dark rounded-circle d-flex align-items-center justify-content-center p-0"
+              style="width: 48px; height: 48px;"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#menu"
+              aria-label="Menü öffnen">
+        ☰
+      </button>
+
+      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+        <span class="fs-4 fw-bold">HelpWear</span>
+        <img src="img/logo.svg" alt="HelpWear Logo" width="48" height="48">
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Menü -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="menu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Übersicht</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Schließen"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link text-dark" href="kleiderspende.html">Kleiderspende registrieren</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="abholung.html">Infos über die Abholung</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="abgabe-vor-ort.html">Infos über die Übergabe an der Geschäftsstelle</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="krisengebiete.html">Übersicht der Krisengebiete</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="nicht-erlaubt.html">Was nicht abgegeben werden darf</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <main class="container py-5 flex-grow-1">
+    <h1>Übersicht der Krisengebiete</h1>
+    <p>Diese Länder brauchen aktuell besonders dringend Unterstützung.</p>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+
+      <!-- Sudan -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/sudan.jpg" alt="Sudan" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Tahamie Farooqui, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Sudan</h2>
+            <p class="small text-muted mb-2">Krise seit April 2023</p>
+            <p>Bürgerkrieg zwischen Armee und Rapid Support Forces. 33,7 Millionen Menschen brauchen Hilfe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demokratische Republik Kongo -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/drc.jpg" alt="Straßenszene in der Demokratischen Republik Kongo" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Michel Isamuna, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Demokratische Republik Kongo</h2>
+            <p class="small text-muted mb-2">Krise seit über 25 Jahren</p>
+            <p>Bewaffnete Konflikte im Osten. 7,8 Millionen Menschen sind im eigenen Land vertrieben.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myanmar -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/myanmar.jpg" alt="Menschen in Myanmar" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Hakan Nural, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Myanmar</h2>
+            <p class="small text-muted mb-2">Krise seit Februar 2021</p>
+            <p>Seit dem Militärputsch wachsen Konflikt und Armut. 16,2 Millionen Menschen brauchen Hilfe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Haiti -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/haiti.jpg" alt="Markt in Haiti" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Susan Mohr, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Haiti</h2>
+            <p class="small text-muted mb-2">Verschärft seit 2024</p>
+            <p>Banden kontrollieren große Teile der Hauptstadt. 6,4 Millionen Menschen brauchen Hilfe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ukraine -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/ukraine.jpg" alt="Straße in der Ukraine" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Kevin Bückert, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Ukraine</h2>
+            <p class="small text-muted mb-2">Krise seit Februar 2022</p>
+            <p>Folgen des russischen Angriffs. Der Hilfsbedarf bleibt 2026 sehr hoch.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gazastreifen -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+          <img src="img/gaza.jpg" alt="Notunterkunft zwischen Trümmern im Gazastreifen" class="img-fluid rounded-4 mb-3" style="height: 180px; width: 100%; object-fit: cover;">
+          <p class="small text-muted">Foto: Mohammed Ibrahim, Quelle: Unsplash</p>
+          <div class="card-body p-0">
+            <h2 class="h4">Gazastreifen</h2>
+            <p class="small text-muted mb-2">Krise seit Oktober 2023</p>
+            <p>Krieg mit schweren Zerstörungen. 3,6 Millionen Menschen brauchen Hilfe.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="small text-muted mt-5">
+      Quellen: UN OCHA, UNICEF, WFP, UNHCR, International Rescue Committee. Stand: November 2026.
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-top py-3">
+    <div class="container text-center small">
+      <a href="impressum.html" class="text-dark">Impressum</a> ·
+      <a href="datenschutz.html" class="text-dark">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

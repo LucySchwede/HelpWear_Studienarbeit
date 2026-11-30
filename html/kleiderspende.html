@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kleiderspende | HelpWear</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Header -->
+  <header class="container py-3">
+    <div class="d-flex justify-content-between align-items-center">
+
+      <button class="btn btn-outline-dark rounded-circle d-flex align-items-center justify-content-center p-0"
+              style="width: 48px; height: 48px;"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#menu"
+              aria-label="Menü öffnen">
+        ☰
+      </button>
+
+      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+        <span class="fs-4 fw-bold">HelpWear</span>
+        <img src="img/logo.svg" alt="HelpWear Logo" width="48" height="48">
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Menü -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="menu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Übersicht</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Schließen"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link text-dark" href="kleiderspende.html">Kleiderspende registrieren</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="abholung.html">Infos über die Abholung</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="abgabe-vor-ort.html">Infos über die Übergabe an der Geschäftsstelle</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="krisengebiete.html">Übersicht der Krisengebiete</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="nicht-erlaubt.html">Was nicht abgegeben werden darf</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <main class="container py-5 flex-grow-1">
+    <h1 class="mb-5">Kleiderspende registrieren</h1>
+
+        <style>
+      @media print {
+        body * { visibility: hidden; }
+        #schritt-4, #schritt-4 * { visibility: visible; }
+        #schritt-4 { position: absolute; left: 0; top: 0; width: 100%; }
+      }
+    </style>
+
+    <form id="spende-form" novalidate>
+
+      <!-- Schritt 1: Abgabeart -->
+      <section id="schritt-1" class="schritt">
+        <h2 class="h4 mb-4 text-center">Wie möchten Sie Ihre Spende abgeben?</h2>
+        <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+
+          <div class="col">
+            <input type="radio" class="btn-check" name="abgabeart" id="abholung" value="abholung" autocomplete="off">
+            <label class="btn btn-outline-dark rounded-4 p-4 w-100 h-100 text-start" for="abholung">
+              <span class="d-block h5">Abholung</span>
+              <span class="d-block">Wir holen Ihre Kleidung mit einem Sammelfahrzeug ab.</span>
+              <small class="d-block mt-2 text-muted">Abholzeiten: Montag und Mittwoch, 9 bis 12 Uhr</small>
+            </label>
+          </div>
+
+          <div class="col">
+            <input type="radio" class="btn-check" name="abgabeart" id="vorort" value="vorort" autocomplete="off">
+            <label class="btn btn-outline-dark rounded-4 p-4 w-100 h-100 text-start" for="vorort">
+              <span class="d-block h5">Übergabe an der Geschäftsstelle</span>
+              <span class="d-block">Sie geben Ihre Kleidung in unserer Geschäftsstelle ab.</span>
+              <small class="d-block mt-2 text-muted">Öffnungszeiten: Mo bis Fr 9 bis 17 Uhr, Sa 10 bis 13 Uhr</small>
+            </label>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Schritt 2: Abholadresse (nur bei Abholung) -->
+      <section id="schritt-2" class="schritt d-none">
+        <h2 class="h4 mb-4 text-center">Wo sollen wir die Kleidung abholen?</h2>
+        <div class="card rounded-4 border-0 shadow-sm p-4 mx-auto" style="max-width: 500px;">
+
+          <div class="mb-3">
+            <label for="plz" class="form-label">Postleitzahl</label>
+            <input type="text" class="form-control rounded-4" id="plz" maxlength="5" inputmode="numeric" placeholder="z. B. 80331">
+          </div>
+
+          <div id="plz-hinweis" class="alert alert-secondary rounded-4 d-none" role="alert">
+            Leider holen wir in diesem Gebiet nicht ab. Bitte geben Sie Ihre Spende vor Ort ab.
+            <div class="mt-3">
+              <button type="button" class="btn btn-outline-dark rounded-4" id="zur-auswahl">Zur Auswahl zurückgehen</button>
+            </div>
+          </div>
+
+          <div id="adressfelder" class="d-none">
+            <div class="mb-3">
+              <label for="strasse" class="form-label">Straße und Hausnummer</label>
+              <input type="text" class="form-control rounded-4" id="strasse">
+            </div>
+            <div class="mb-3">
+              <label for="ort" class="form-label">Ort</label>
+              <input type="text" class="form-control rounded-4" id="ort">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Schritt 3: Kleidung und Krisengebiet -->
+      <section id="schritt-3" class="schritt d-none">
+        <h2 class="h4 mb-4 text-center">Was spenden Sie, und wohin soll es gehen?</h2>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+
+          <div class="col">
+            <div class="card rounded-4 border-0 shadow-sm p-4 h-100">
+              <label for="kleidung" class="form-label">Kleidungsarten (Mehrfachauswahl möglich)</label>
+                <select id="kleidung" multiple>
+                <optgroup label="Oberteile">
+                  <option>T-Shirt (kurzarm)</option>
+                  <option>T-Shirt (langarm)</option>
+                  <option>Polo-Shirt</option>
+                  <option>Tank-Top</option>
+                  <option>Hemd</option>
+                  <option>Flanellhemd</option>
+                  <option>Bluse</option>
+                  <option>Tunika</option>
+                  <option>Pullover</option>
+                  <option>Pullunder</option>
+                  <option>Strickjacke</option>
+                  <option>Sweatshirt</option>
+                  <option>Hoodie</option>
+                  <option>Fleecepullover</option>
+                  <option>Weste</option>
+                </optgroup>
+                <optgroup label="Jacken und Mäntel">
+                  <option>Übergangsjacke</option>
+                  <option>Winterjacke</option>
+                  <option>Daunenjacke</option>
+                  <option>Regenjacke</option>
+                  <option>Softshelljacke</option>
+                  <option>Fleecejacke</option>
+                  <option>Jeansjacke</option>
+                  <option>Trainingsjacke</option>
+                  <option>Blazer</option>
+                  <option>Mantel</option>
+                  <option>Parka</option>
+                </optgroup>
+                <optgroup label="Hosen und Röcke">
+                  <option>Jeans</option>
+                  <option>Stoffhose</option>
+                  <option>Chinohose</option>
+                  <option>Cargohose</option>
+                  <option>Jogginghose</option>
+                  <option>Leggings</option>
+                  <option>Thermohose</option>
+                  <option>Regenhose</option>
+                  <option>Shorts</option>
+                  <option>Rock (lang)</option>
+                  <option>Rock (kurz)</option>
+                </optgroup>
+                <optgroup label="Kleider und Overalls">
+                  <option>Sommerkleid</option>
+                  <option>Kleid (lang)</option>
+                  <option>Kleid (kurz)</option>
+                  <option>Latzhose</option>
+                  <option>Overall</option>
+                </optgroup>
+                <optgroup label="Kinderkleidung">
+                  <option>Babystrampler</option>
+                  <option>Babymütze</option>
+                  <option>Babyjacke</option>
+                  <option>Kinder-T-Shirts</option>
+                  <option>Kinder-Pullover</option>
+                  <option>Kinderhosen</option>
+                  <option>Kinder-Winterjacke</option>
+                  <option>Kinder-Regenjacke</option>
+                  <option>Kinderschuhe</option>
+                </optgroup>
+                <optgroup label="Schuhe">
+                  <option>Sneaker</option>
+                  <option>Sportschuhe</option>
+                  <option>Halbschuhe</option>
+                  <option>Wanderschuhe</option>
+                  <option>Sandalen</option>
+                  <option>Hausschuhe</option>
+                  <option>Stiefeletten</option>
+                  <option>Winterstiefel</option>
+                  <option>Gummistiefel</option>
+                </optgroup>
+                <optgroup label="Winter und Accessoires">
+                  <option>Mütze</option>
+                  <option>Schal</option>
+                  <option>Tuch</option>
+                  <option>Handschuhe</option>
+                  <option>Gürtel</option>
+                </optgroup>
+                <optgroup label="Sport- und Arbeitskleidung">
+                  <option>Sportshirt</option>
+                  <option>Sporthose</option>
+                  <option>Arbeitsshirt</option>
+                  <option>Arbeitshose</option>
+                  <option>Arbeitsjacke</option>
+                  <option>Warnweste</option>
+                  <option>Arbeitshandschuhe</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card rounded-4 border-0 shadow-sm p-4 h-100">
+              <label for="krisengebiet" class="form-label">Krisengebiet</label>
+              <select id="krisengebiet" class="form-select rounded-4">
+                <option value="">Bitte wählen</option>
+                <option value="sudan">Sudan</option>
+                <option value="drc">Demokratische Republik Kongo</option>
+                <option value="myanmar">Myanmar</option>
+                <option value="haiti">Haiti</option>
+                <option value="ukraine">Ukraine</option>
+                <option value="gaza">Gazastreifen</option>
+              </select>
+              <div id="krisen-info" class="alert alert-secondary rounded-4 mt-3 d-none">
+                Platzhalter: Kurzinfo zum gewählten Gebiet
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Schritt 4: Zusammenfassung -->
+      <section id="schritt-4" class="schritt d-none">
+        <h2 class="h4 mb-4 text-center">Zusammenfassung</h2>
+        <div class="row g-4">
+
+          <div class="col-md-6">
+            <div class="card rounded-4 border-0 shadow-sm p-4 h-100">
+              <h3 class="h5">Ihre Angaben</h3>
+              <dl class="mb-0">
+                <dt>Abgabeart</dt>
+                <dd id="out-abgabeart">–</dd>
+                <dt>Ort</dt>
+                <dd id="out-ort">–</dd>
+                <dt>Kleidungsarten</dt>
+                <dd id="out-kleidung">–</dd>
+                <dt>Krisengebiet</dt>
+                <dd id="out-krisengebiet">–</dd>
+                <dt>Datum</dt>
+                <dd id="out-datum">–</dd>
+                <dt>Uhrzeit</dt>
+                <dd id="out-uhrzeit">–</dd>
+              </dl>
+            </div>
+          </div>
+
+                  <div class="col-md-6">
+            <div class="card rounded-4 border-0 shadow-sm p-4 h-100 d-flex flex-column">
+              <h2 class="h5 d-none d-print-block" id="druck-titel">Quittung</h2>
+              <p class="h5">Herzlichen Dank!</p>
+              <p>Vielen Dank, dass Sie Ihre Kleidung spenden. Ihre Angaben sind registriert.</p>
+              <div class="d-grid gap-2 mt-auto d-print-none">
+                <button type="button" class="btn btn-dark rounded-4" id="druck-button">Drucken</button>
+              </div>
+            </div>
+          </div>
+
+      </section>
+
+      <!-- Navigation -->
+      <div class="d-flex justify-content-end gap-2 mt-5">
+        <button type="button" class="btn btn-outline-dark rounded-4 px-4" id="zurueck" disabled>Zurück</button>
+        <button type="button" class="btn btn-dark rounded-4 px-4" id="weiter" disabled>Weiter</button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-top py-3">
+    <div class="container text-center small">
+      <a href="impressum.html" class="text-dark">Impressum</a> ·
+      <a href="datenschutz.html" class="text-dark">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+    <script>
+    const schritte = ["schritt-1", "schritt-2", "schritt-3", "schritt-4"];
+    let aktuell = 0;
+
+    const KRISEN_INFO = {
+      sudan: "Bürgerkrieg seit April 2023. 33,7 Millionen Menschen brauchen Hilfe.",
+      drc: "Bewaffnete Konflikte seit über 25 Jahren. 7,8 Millionen Menschen sind vertrieben.",
+      myanmar: "Krise seit dem Militärputsch im Februar 2021. 16,2 Millionen Menschen brauchen Hilfe.",
+      haiti: "Banden kontrollieren große Teile der Hauptstadt. 6,4 Millionen Menschen brauchen Hilfe.",
+      ukraine: "Folgen des russischen Angriffs seit Februar 2022. Der Hilfsbedarf bleibt sehr hoch.",
+      gaza: "Krieg seit Oktober 2023. 3,6 Millionen Menschen brauchen Hilfe."
+    };
+
+    // Erster Buchstabe groß, Rest bleibt wie eingegeben
+    function grossschreiben(text) {
+      const sauber = text.trim();
+      return sauber.charAt(0).toUpperCase() + sauber.slice(1);
+    }
+
+    const kleidungTS = new TomSelect("#kleidung", {
+      plugins: { remove_button: { title: "Entfernen" } },
+      maxItems: null,
+      closeAfterSelect: false,
+      create: (eingabe) => {
+        const text = grossschreiben(eingabe);
+        return { value: text, text: text };
+      },
+      createFilter: (eingabe) => eingabe.trim().length >= 2 && eingabe.trim().length <= 60,
+      persist: false,
+      placeholder: "Kleidungsart suchen oder auswählen …",
+      render: {
+        option_create: (data, escape) =>
+          `<div class="create">Eigene Angabe erstellen: <strong>${escape(grossschreiben(data.input))}</strong></div>`,
+        no_results: (data, escape) =>
+          `<div class="no-results">Keine Treffer für „${escape(data.input)}“</div>`
+      }
+    });
+
+    const weiterBtn = document.getElementById("weiter");
+    const zurueckBtn = document.getElementById("zurueck");
+    const plzInput = document.getElementById("plz");
+    const strasseInput = document.getElementById("strasse");
+    const ortInput = document.getElementById("ort");
+    const plzHinweis = document.getElementById("plz-hinweis");
+    const adressfelder = document.getElementById("adressfelder");
+    const kleidungSelect = document.getElementById("kleidung");
+    const krisenSelect = document.getElementById("krisengebiet");
+    const krisenInfo = document.getElementById("krisen-info");
+    const druckButton = document.getElementById("druck-button");
+    const druckTitel = document.getElementById("druck-titel");
+
+    function gewaehlteAbgabeart() {
+      const auswahl = document.querySelector('input[name="abgabeart"]:checked');
+      return auswahl ? auswahl.value : null;
+    }
+
+    function plzPasst() {
+      return /^\d{5}$/.test(plzInput.value) && plzInput.value.startsWith("80");
+    }
+
+    function aktualisiereAdresse() {
+      const fuenfstellig = /^\d{5}$/.test(plzInput.value);
+      plzHinweis.classList.toggle("d-none", !(fuenfstellig && !plzPasst()));
+      adressfelder.classList.toggle("d-none", !plzPasst());
+    }
+
+    function aktualisiereButtons() {
+      let ok = false;
+      if (aktuell === 0) {
+        ok = gewaehlteAbgabeart() !== null;
+      } else if (aktuell === 1) {
+        ok = plzPasst() && strasseInput.value.trim() !== "" && ortInput.value.trim() !== "";
+      } else if (aktuell === 2) {
+        ok = kleidungSelect.selectedOptions.length > 0 && krisenSelect.value !== "";
+      }
+      weiterBtn.disabled = !ok;
+    }
+
+    // Zeitstempel wird einmal beim Erreichen der Zusammenfassung gesetzt,
+    // damit Datum und Uhrzeit der Registrierung entsprechen und nicht weiterlaufen.
+    function setzeZeitstempel() {
+      const jetzt = new Date();
+      document.getElementById("out-datum").textContent = jetzt.toLocaleDateString("de-DE");
+      document.getElementById("out-uhrzeit").textContent = jetzt.toLocaleTimeString("de-DE");
+    }
+
+    function fuelleZusammenfassung() {
+      const art = gewaehlteAbgabeart();
+      document.getElementById("out-abgabeart").textContent =
+        art === "abholung" ? "Abholung" : "Übergabe an der Geschäftsstelle";
+      document.getElementById("out-ort").textContent =
+        art === "abholung"
+          ? `${strasseInput.value}, ${plzInput.value} ${ortInput.value}`
+          : "HelpWear e. V., Beispielstraße 12, 80000 Musterstadt";
+      document.getElementById("out-kleidung").textContent =
+        [...kleidungSelect.selectedOptions].map(o => o.textContent).join(", ");
+      document.getElementById("out-krisengebiet").textContent =
+        krisenSelect.options[krisenSelect.selectedIndex].textContent;
+
+      if (art === "abholung") {
+        druckButton.textContent = "Als PDF speichern";
+        druckTitel.textContent = "Zusammenfassung";
+      } else {
+        druckButton.textContent = "Quittung drucken";
+        druckTitel.textContent = "Quittung";
+      }
+    }
+
+    function zeigeSchritt(nr) {
+      schritte.forEach((id, i) => {
+        document.getElementById(id).classList.toggle("d-none", i !== nr);
+      });
+      aktuell = nr;
+      zurueckBtn.disabled = nr === 0;
+      weiterBtn.classList.toggle("d-none", nr === 3);
+
+      if (nr === 3) {
+        fuelleZusammenfassung();
+        setzeZeitstempel();
+      }
+      aktualisiereButtons();
+    }
+
+    function naechster() {
+      if (aktuell === 0) zeigeSchritt(gewaehlteAbgabeart() === "abholung" ? 1 : 2);
+      else if (aktuell === 1) zeigeSchritt(2);
+      else if (aktuell === 2) zeigeSchritt(3);
+    }
+
+    function zurueck() {
+      if (aktuell === 3) zeigeSchritt(2);
+      else if (aktuell === 2) zeigeSchritt(gewaehlteAbgabeart() === "abholung" ? 1 : 0);
+      else if (aktuell === 1) zeigeSchritt(0);
+    }
+
+    // Ereignisse
+    document.querySelectorAll('input[name="abgabeart"]').forEach(r =>
+      r.addEventListener("change", aktualisiereButtons));
+
+    plzInput.addEventListener("input", () => { aktualisiereAdresse(); aktualisiereButtons(); });
+    strasseInput.addEventListener("input", aktualisiereButtons);
+    ortInput.addEventListener("input", aktualisiereButtons);
+
+    kleidungTS.on("change", aktualisiereButtons);
+    krisenSelect.addEventListener("change", () => {
+      krisenInfo.textContent = KRISEN_INFO[krisenSelect.value] || "";
+      krisenInfo.classList.toggle("d-none", !krisenSelect.value);
+      aktualisiereButtons();
+    });
+
+    weiterBtn.addEventListener("click", naechster);
+    zurueckBtn.addEventListener("click", zurueck);
+    document.getElementById("zur-auswahl").addEventListener("click", () => zeigeSchritt(0));
+
+    druckButton.addEventListener("click", () => window.print());
+
+    zeigeSchritt(0);
+  </script>
+
+</body>
+</html>

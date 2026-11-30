@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&family=Merriweather:wght@400;700&display=swap');
+
+
+/* Farben im hellen Modus */
+:root {
+  --seite: #ffffff;           /* Weiß */
+  --karte: #ece2fa;           /* helles Lila */
+  --schrift: #000000;         /* Schwarz */
+  --akzent: #5b4a7a;          /* dunkles Lila für Buttons */
+  --akzent-schrift: #ffffff;
+  --hell: #ece2fa;            /* heller Lila-Ton für Menü und Fußzeile */
+  --hell-schrift: #000000;
+}
+
+/* Farben im Dark Mode, werden automatisch aktiviert */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --seite: #1f1a26;
+    --karte: #3b2f4f;
+    --schrift: #f2eef8;
+    --akzent: #cdb8ec;
+    --akzent-schrift: #000000;
+    --hell: #cdb8ec;
+    --hell-schrift: #000000;
+  }
+}
+
+body {
+  background-color: var(--seite);
+  color: var(--schrift);
+}
+
+/* Abgerundete Kästen */
+.card,
+.alert-secondary,
+.btn-check + .btn {
+  background-color: var(--karte) !important;
+  color: var(--schrift) !important;
+  border: none;
+  border-radius: 1.5rem !important;
+}
+
+/* Ausgewählte Karte hervorheben */
+.btn-check:checked + .btn {
+  box-shadow: 0 0 0 3px var(--akzent);
+}
+
+/* Schrift, die in Bootstrap schwarz erzwungen ist */
+.text-dark {
+  color: var(--schrift) !important;
+}
+
+/* Buttons */
+.btn-dark {
+  background-color: var(--akzent) !important;
+  border-color: var(--akzent) !important;
+  color: var(--akzent-schrift) !important;
+}
+
+.btn-outline-dark {
+  color: var(--schrift) !important;
+  border-color: var(--schrift) !important;
+}
+
+/* Eingabefelder und Auswahlfelder */
+.form-control,
+.form-select,
+.ts-control {
+  background-color: var(--seite) !important;
+  color: var(--schrift) !important;
+  border-radius: 1rem !important;
+}
+
+.ts-dropdown {
+  background-color: var(--karte) !important;
+  color: var(--schrift) !important;
+  border-radius: 1rem !important;
+}
+
+/* Menü und Offcanvas */
+.offcanvas {
+  background-color: var(--seite);
+  color: var(--schrift);
+}
+
+/* Graue Hinweistexte: bleiben lesbar, passen sich dem Modus an */
+.text-muted {
+  color: var(--schrift) !important;
+  opacity: 0.75;
+}
+
+/* Tabellen: lila Hintergrund und Schriftfarbe wie bei den Kästen */
+.table {
+  --bs-table-bg: var(--karte);
+  --bs-table-color: var(--schrift);
+  --bs-table-border-color: var(--seite);
+}
+
+/* Fokus-Rahmen bei Auswahlfeldern: lila statt blau */
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--akzent) !important;
+  box-shadow: 0 0 0 3px var(--akzent) !important;
+}
+
+/* Auswahl im Krisengebiet: Optionen in den Farben der Seite */
+.form-select option {
+  background-color: var(--karte);
+  color: var(--schrift);
+}
+
+/* Tom Select: Kleidungsarten als Chips (die ausgewählten Einträge) */
+.ts-wrapper.multi .ts-control > div {
+  background-color: var(--akzent);
+  color: var(--akzent-schrift);
+  border: none;
+  border-radius: 1rem;
+}
+
+.ts-wrapper.multi .ts-control > div .remove {
+  color: var(--akzent-schrift);
+  border-left: 1px solid var(--akzent-schrift);
+}
+
+/* Tom Select: Textfeld und Fokus-Rahmen */
+.ts-control input {
+  color: var(--schrift) !important;
+  background-color: transparent !important;
+}
+
+.ts-wrapper.focus .ts-control {
+  box-shadow: 0 0 0 3px var(--akzent) !important;
+  border-color: var(--akzent) !important;
+}
+
+/* Tom Select: Liste mit Vorschlägen */
+.ts-dropdown .option,
+.ts-dropdown .create,
+.ts-dropdown .no-results {
+  background-color: var(--karte);
+  color: var(--schrift);
+}
+
+.ts-dropdown .active {
+  background-color: var(--seite) !important;
+  color: var(--schrift) !important;
+}
+
+.ts-dropdown .selected {
+  background-color: var(--akzent) !important;
+  color: var(--akzent-schrift) !important;
+}
+
+/* Menü-Button (Burger) in Hell-Lila */
+header .btn-outline-dark {
+  background-color: var(--hell) !important;
+  border-color: var(--hell) !important;
+  color: var(--hell-schrift) !important;
+}
+
+/* Fußzeile mit Impressum und Datenschutz in Hell-Lila */
+footer {
+  background-color: var(--hell) !important;
+  border-top: none !important;
+  color: var(--hell-schrift);
+}
+
+footer a {
+  color: var(--hell-schrift) !important;
+}
+
+/* Dark Mode: Schließen-Kreuz im Menü hell */
+@media (prefers-color-scheme: dark) {
+  .btn-close {
+    filter: invert(1);
+  }
+
+  /* Dark Mode: Fußzeile in dunklem Lila wie die Kästen */
+  footer {
+    background-color: var(--karte) !important;
+  }
+
+  footer a {
+    color: var(--schrift) !important;
+  }
+}
+
+/* Übersicht (Menü): hell-lila in beiden Modi */
+.offcanvas {
+  background-color: var(--hell) !important;
+  color: var(--hell-schrift) !important;
+}
+
+/* Schrift im Menü bleibt auf dem hellen Lila lesbar */
+.offcanvas .nav-link,
+.offcanvas .text-dark,
+.offcanvas-title {
+  color: var(--hell-schrift) !important;
+}
+
+/* Schließen-Kreuz im Menü immer schwarz, auch im Dark Mode */
+.offcanvas .btn-close {
+  filter: none !important;
+}
+
+/* Schriften */
+body {
+  font-family: 'Merriweather', serif;
+}
+
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5 {
+  font-family: 'Caprasimo', serif;
+  font-weight: normal;
+}
+
+/* Postleitzahl: im Dark Mode weiße Schrift für bessere Lesbarkeit */
+@media (prefers-color-scheme: dark) {
+  #plz {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+  }
+
+  #plz::placeholder {
+    color: #d6cfe0;
+    opacity: 1;
+  }
+}
+
+/* Hinweiskästen: Schrift immer in der Farbe der Seite, damit sie in beiden Modi lesbar ist */
+.alert-secondary {
+  color: var(--schrift) !important;
+}
+
+.alert-secondary strong {
+  color: var(--schrift) !important;
+}
+
+/* Hinweis "Region 80": feste Farben, in beiden Modi gleich hell und lesbar */
+.hinweis-hell {
+  background-color: #ece2fa !important;
+  color: #000000 !important;
+  border: none !important;
+  border-radius: 1.5rem !important;
+}
+
+.hinweis-hell strong {
+  color: #000000 !important;
+}
